@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd86f);
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  width:90%;
+  max-width:420px;
+}
+
+button{
+  padding:12px 22px;
+  margin:10px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:white;
+  color:#ff4d6d;
+  position:relative;
+}
+
+#loveSection{
+  display:none;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+#loveSection video{
+  width:100%;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow:0 0 25px #ff4d6d, 0 0 50px #ff7eb3, 0 0 75px #ffd86f;
+}
+
+#message{
+  margin-top:15px;
+  font-size:1rem;
+  line-height:1.6rem;
+  min-height:120px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh); opacity:1;}
+  to{transform:translateY(-10vh); opacity:0;}
+}
+
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  opacity:0.8;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  from{transform:translateY(-20px) rotate(0deg);}
+  to{transform:translateY(100vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="questionSection">
+    <h1>Hey Mum Liz 💖<br>Will you be my Valentine?</h1>
+    <button id="yes">YES 😍</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div id="loveSection">
+    <h1>You said YES! ❤️</h1>
+
+    <!-- YOUR VIDEO -->
+    <video autoplay loop muted playsinline>
+      <source src="mum-liz-video.mp4" type="video/mp4">
+    </video>
+
+    <p id="message"></p>
+  </div>
+
+</div>
+
+<!-- READY ONLINE ROMANTIC MUSIC -->
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const music = document.getElementById("music");
+
+const text = `Mum Liz, you have been like a mother to me, guiding me and caring for me,
+even when life was hard. Your love, patience, and support
+have shaped me in ways I can never forget.
+I don’t need to call you “mom” to know I love you and appreciate you.
+Today, I want to celebrate you and tell you… am forever grateful.
+I pray that God's favour to be with you. ❤️`;
+
+yesBtn.onclick = () => {
+  document.getElementById("questionSection").style.display = "none";
+  document.getElementById("loveSection").style.display = "block";
+
+  music.volume = 0;
+  music.play();
+  fadeMusicIn();
+
+  startTyping();
+  createConfettiBurst();
+};
+
+function fadeMusicIn(){
+  let v = 0;
+  const fade = setInterval(()=>{
+    if(v < 1){
+      v += 0.05;
+      music.volume = v;
+    }else{
+      clearInterval(fade);
+    }
+  },200);
+}
+
+noBtn.onmouseover = () => {
+  const x = Math.random()*200 - 100;
+  const y = Math.random()*200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+};
+
+function startTyping(){
+  const msg = document.getElementById("message");
+  let i = 0;
+  function type(){
+    if(i < text.length){
+      msg.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 40);
+    }
+  }
+  type();
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = Math.random()*20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+function createConfettiBurst(){
+  for(let i=0;i<80;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
